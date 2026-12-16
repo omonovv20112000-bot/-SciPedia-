@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Famous Scientists Encyclopedia</title>
+<meta name="claude:search" content="An encyclopedia of famous scientists for students and teachers. Search and filter profiles, read biographies and timelines, save favorites and take a quiz. Dark blue and purple design with a light mode.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1030;--card:#161d4a;--ink:#f4f5ff;--mut:#aeb4de;--ac:#a78bfa;--btn:#6d4aff;--line:#2b3474;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{--bg:#f5f6ff;--card:#fff;--ink:#121846;--mut:#525a86;--ac:#5b35d5;--line:#dcdff5;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif;transition:background .3s}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2}a{color:inherit;text-decoration:none}
+header,main,footer{max-width:1100px;margin:auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+nav{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}nav a:hover{color:var(--ac)}
+button,input,select,.btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+button,.btn{cursor:pointer}.pri{background:var(--btn);color:#fff;border-color:var(--btn)}
+:focus-visible{outline:3px solid var(--ac)}
+.hero{background:radial-gradient(circle at 80% 20%,#6d4aff,transparent 55%),#141b55;color:#fff;border-radius:28px;padding:clamp(32px,8vw,88px) 24px;text-align:center}
+.hero h1{font-size:clamp(2rem,6vw,3.8rem);margin:0}
+.hero form{display:flex;gap:8px;max-width:600px;margin:24px auto 12px}.hero input{flex:1;min-width:0;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px #0002;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--ac)}.card h3{margin:10px 0 0}.card p{margin:2px 0;color:var(--mut);font-size:.9rem}
+.fav{position:absolute;top:24px;right:24px;z-index:1;padding:2px 10px}
+.pic{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,hsl(var(--h) 65% 42%),#141b55);color:#fff;font:600 3.5rem Fraunces,Georgia,serif}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.detail{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:28px}.detail .pic{aspect-ratio:3/4;font-size:6rem}
+@media(max-width:700px){.detail{grid-template-columns:1fr}}
+.line{border-left:3px solid var(--btn);padding-left:18px}.line p{margin:10px 0}.line b{color:var(--ac);margin-right:8px}
+blockquote{margin:0;font:600 1.25rem Fraunces,Georgia,serif}
+.bar{height:10px;border-radius:5px;background:var(--btn)}
+main{animation:in .35s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{color:var(--mut);font-size:.85rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.hero{background:radial-gradient(1.5px 1.5px at 20px 30px,#fff9,transparent) 0 0/90px 90px,radial-gradient(1px 1px at 60px 70px,#c4b5fd,transparent) 0 0/130px 130px,radial-gradient(circle at 80% 15%,#7c3aed,transparent 55%),radial-gradient(circle at 10% 90%,#2563eb,transparent 50%),#10164a;margin-bottom:32px}
+.pic{font-size:5rem;background:radial-gradient(circle at 50% 45%,#fff3 0 28%,transparent 29% 38%,#fff2 39%,transparent 40%),linear-gradient(145deg,hsl(var(--h) 70% 48%),#141b55)}
+.card:hover{box-shadow:0 14px 34px #6d4aff55}h2{margin-top:36px}
+html:not([lang=en]) .en{display:none}
+:root{--bg:#0c1424;--card:#121c30;--ink:#eef1f7;--mut:#a3aec2;--ac:#c2a76b;--btn:#2c4a7c;--line:#26334d}
+:root[data-theme=light]{--bg:#f7f8fa;--card:#fff;--ink:#14213d;--mut:#5a6478;--ac:#7a5c1e;--btn:#1f3a68;--line:#d9dee8}
+button,input,select,.btn{border-radius:4px}header>a{font:600 1.15rem Fraunces,Georgia,serif}
+.hero{background:#10203d;border-radius:6px;border-bottom:3px solid #c2a76b;text-align:left;padding:clamp(32px,6vw,64px)}.hero h1{max-width:18ch}.hero p{max-width:60ch;color:#c9d2e3}.hero form{margin:24px 0 0}
+.card{border-radius:6px;box-shadow:none}.card:hover{transform:none;box-shadow:none;border-color:var(--ac)}
+.pic{background:#1b2a47;color:#d8c48f;border-radius:3px;font:600 3rem Fraunces,Georgia,serif;letter-spacing:.08em}
+.line{border-left-width:1px;border-color:var(--ac)}h2{border-bottom:1px solid var(--line);padding-bottom:8px}.bar{border-radius:0;height:6px}main{animation:none}
+</style>
+</head>
+<body>
+<header>
+<a href="#home"><b>Famous Scientists Encyclopedia</b></a>
+<nav><a href="#home">Home</a><a href="#explore">Explore</a><a href="#timeline">Timeline</a><a href="#quiz">Quiz</a><a href="#stats">Statistics</a><a href="#favorites">Favorites</a>
+<button id="random">Random scientist</button><select id="lang" aria-label="Language"><option value="uz">UZB</option><option value="ru">RUS</option><option value="en">ENG</option></select><button id="theme" aria-label="Switch dark or light mode">Dark</button></nav>
+</header>
+<main id="app"></main>
+<footer>For study use. Check important dates and quotations against a primary or library source.</footer>
+<script>
+// id, name, born, died (years; negative not needed), dates, country, fields, bio, discoveries, facts, quote, events "year:text"
+// To add a real portrait, set img on a record, e.g. S[0].img='data:image/jpeg;base64,...'
+const S=[
+['einstein','Albert Einstein',1879,'14 Mar 1879 – 18 Apr 1955','Germany','Physics','German-born theoretical physicist who reshaped our ideas of space, time, gravity and light. He worked at the Swiss patent office before academic posts in Europe, and moved to the United States in 1933.','Special relativity;General relativity;Photoelectric effect explanation;Mass–energy equivalence, E = mc²','He received the 1921 Nobel Prize for the photoelectric effect, not relativity.;He played the violin.','Imagination is more important than knowledge.','1879:Born in Ulm;1905:Publishes four landmark papers;1915:Completes general relativity;1921:Awarded the Nobel Prize in Physics;1933:Settles in the United States'],
+['newton','Isaac Newton',1643,'4 Jan 1643 – 31 Mar 1727','England','Physics;Mathematics;Astronomy','English mathematician and physicist whose laws of motion and gravitation became the foundation of classical mechanics. He also transformed optics and developed calculus.','Three laws of motion;Universal gravitation;Calculus;Reflecting telescope','Born on 25 December 1642 in the calendar then used in England.;He later ran the Royal Mint.','If I have seen further it is by standing on the shoulders of Giants.','1643:Born in Woolsthorpe;1668:Builds a reflecting telescope;1687:Publishes the Principia;1704:Publishes Opticks'],
+['tesla','Nikola Tesla',1856,'10 Jul 1856 – 7 Jan 1943','Serbia / USA','Engineering;Physics','Serbian-American inventor, born in Smiljan (now Croatia), whose alternating-current systems helped electrify the modern world.','AC induction motor;Polyphase power system;Tesla coil;Radio-control demonstration','The SI unit of magnetic flux density is named after him.;He demonstrated a radio-controlled boat in 1898.','The present is theirs; the future, for which I really worked, is mine. (attributed)','1856:Born in Smiljan;1884:Arrives in New York;1888:Patents AC motor system;1891:Develops the Tesla coil;1943:Dies in New York'],
+['galileo','Galileo Galilei',1564,'15 Feb 1564 – 8 Jan 1642','Italy','Astronomy;Physics;Mathematics','Italian scientist who joined careful experiment with mathematics and turned the telescope to the sky, giving strong support to the Sun-centred model.','Four largest moons of Jupiter;Phases of Venus;Law of falling bodies;Improved telescope','His 1633 trial ended in house arrest.;Jupiter’s four large moons are called Galilean.','And yet it moves. (legendary; probably not said at his trial)','1564:Born in Pisa;1610:Publishes The Starry Messenger;1633:Tried by the Inquisition;1638:Publishes Two New Sciences'],
+['curie','Marie Curie',1867,'7 Nov 1867 – 4 Jul 1934','Poland / France','Chemistry;Physics;Medicine','Polish-born physicist and chemist who pioneered research on radioactivity in France. She was the first woman to win a Nobel Prize.','Polonium;Radium;Theory of radioactivity;Mobile X-ray units in World War I','She won Nobel Prizes in two sciences: Physics (1903) and Chemistry (1911).;Her notebooks are still radioactive.','Nothing in life is to be feared, it is only to be understood. (attributed)','1867:Born in Warsaw;1898:Announces polonium and radium;1903:Nobel Prize in Physics;1911:Nobel Prize in Chemistry;1914:Organizes mobile X-ray units'],
+['darwin','Charles Darwin',1809,'12 Feb 1809 – 19 Apr 1882','England','Biology','English naturalist who explained how species change over generations through natural selection.','Natural selection;Evidence for common descent;Theory of coral reef formation','His voyage on HMS Beagle lasted nearly five years.;He studied barnacles for eight years.','There is grandeur in this view of life.','1809:Born in Shrewsbury;1831:Sails on HMS Beagle;1859:Publishes On the Origin of Species;1871:Publishes The Descent of Man'],
+['hawking','Stephen Hawking',1942,'8 Jan 1942 – 14 Mar 2018','England','Physics;Astronomy;Mathematics','British theoretical physicist who studied black holes and cosmology, and brought both to millions of readers while living with motor neurone disease.','Hawking radiation;Singularity theorems (with Penrose);No-boundary proposal (with Hartle)','He was Lucasian Professor at Cambridge, a chair Newton once held.;A Brief History of Time became a bestseller.','Remember to look up at the stars and not down at your feet.','1942:Born in Oxford;1963:Diagnosed with motor neurone disease;1974:Predicts black hole radiation;1988:Publishes A Brief History of Time'],
+['edison','Thomas Edison',1847,'11 Feb 1847 – 18 Oct 1931','USA','Engineering','American inventor and businessman who built an industrial research laboratory where teams turned ideas into practical products.','Phonograph;Practical incandescent lamp;Motion picture camera (with his team);Electric power distribution','He held 1,093 US patents.;He improved the light bulb; he was not the first to make one.','Genius is one per cent inspiration, ninety-nine per cent perspiration.','1847:Born in Milan, Ohio;1877:Invents the phonograph;1879:Demonstrates a long-lasting lamp;1882:Opens Pearl Street power station'],
+['sina','Ibn Sina (Avicenna)',980,'c. 980 – 1037','Uzbekistan (Bukhara region)','Medicine;Chemistry;Astronomy','Physician and philosopher born at Afshona near Bukhara. His Canon of Medicine was a standard medical text for centuries in the Islamic world and Europe.','The Canon of Medicine;The Book of Healing;Descriptions of contagious disease;Critique of metal transmutation','He had mastered medicine as a teenager.;He wrote mainly in Arabic.','','980:Born near Bukhara;997:Treats the Samanid ruler;1025:Completes the Canon of Medicine;1037:Dies in Hamadan'],
+['khwarizmi','Al-Khwarizmi',780,'c. 780 – c. 850','Khwarazm (Uzbekistan region)','Mathematics;Astronomy;Computer Science','Scholar of Baghdad’s House of Wisdom whose books established algebra as a discipline and spread Hindu–Arabic numerals.','Systematic algebra;Methods for quadratic equations;Astronomical tables;Improved world geography','The word algorithm comes from his Latinized name.;Algebra comes from al-jabr in his book’s title.','','780:Born, probably in Khwarazm;820:Writes his book on algebra;825:Writes on Hindu numerals;833:Completes his geography'],
+['biruni','Al-Biruni',973,'973 – c. 1050','Khwarazm (Uzbekistan)','Astronomy;Mathematics;Medicine','Polymath from Kath who wrote on astronomy, geodesy, minerals, pharmacy and the culture of India, with a strong emphasis on measurement.','Method for measuring Earth’s radius;Precise specific gravities;Study of India;Pharmacology handbook','He learned Sanskrit to study Indian science.;He discussed whether Earth rotates.','','973:Born in Kath;1000:Writes Chronology of Ancient Nations;1017:Moves to Ghazni;1030:Completes his book on India'],
+['ulugbek','Ulugh Beg',1394,'22 Mar 1394 – 27 Oct 1449','Uzbekistan (Timurid state)','Astronomy;Mathematics','Timurid ruler of Samarkand and grandson of Timur, who made the city a centre of science and built a great observatory.','Star catalogue of about 1,000 stars;Very accurate length of the year;Trigonometric tables;Samarkand Observatory','His giant meridian arc can still be seen in Samarkand.;A lunar crater bears his name.','','1394:Born in Sultaniya;1420:Completes his Samarkand madrasa;1429:Observatory in operation;1437:Compiles the Zij-i Sultani']
+].map((a,i)=>{const[id,name,born,dates,country,f,bio,d,facts,quote,ev]=a;return{id,name,born,dates,country,fields:f.split(';'),bio,finds:d.split(';'),facts:facts.split(';'),quote,events:ev.split(';').map(e=>e.split(':')),h:215+i*47%95,i,img:''}});
+const F=['Physics','Mathematics','Astronomy','Chemistry','Biology','Medicine','Computer Science','Engineering'];
+const $=s=>document.querySelector(s),app=$('#app');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let favs=load('favs',[]),st={q:'',field:'',country:'',period:'',sort:'name'};
+const period=s=>s.born<1500?'Medieval':s.born<1800?'Early modern':'Modern';
+const ICO=['⚛️','🍎','⚡','🔭','☢️','🐢','🌌','💡','⚕️','➗','🌍','✨'];
+const pic=s=>`<div class="pic" style="--h:${s.h}" role="img" aria-label="${s.name}">${s.name.replace(/\(.*/,'').trim().split(/[ -]/).map(w=>w[0]).join('')}${s.img?`<img src="${s.img}" alt="${s.name}" onerror="this.remove()">`:''}</div>`;
+const star=s=>`<button class="fav" data-fav="${s.id}" aria-pressed="${favs.includes(s.id)}" aria-label="Favorite ${s.name}">${favs.includes(s.id)?'★':'☆'}</button>`;
+const card=s=>`<article class="card">${star(s)}<a href="#s-${s.id}">${pic(s)}<h3>${s.name}</h3><p>${s.dates}</p><p>${s.country}</p><p>${s.fields.join(', ')}</p></a></article>`;
+const grid=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<p>No scientists here yet. Try other filters, or save a profile with ☆.</p>';
+const opts=(a,v,all)=>`<option value="">${all}</option>`+a.map(x=>`<option value="${x}"${x===v?' selected':''}>${x}</option>`).join('');
+const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+function results(){const q=st.q.toLowerCase();const a=S.filter(s=>(s.name+' '+(s.alt||'')).toLowerCase().includes(q)&&(!st.field||s.fields.includes(st.field))&&(!st.country||s.country===st.country)&&(!st.period||period(s)===st.period)).sort((a,b)=>st.sort==='old'?a.born-b.born:st.sort==='new'?b.born-a.born:a.name.localeCompare(b.name));$('#res').innerHTML=`<p>${a.length} found</p>`+grid(a)}
+const Q=[['Who wrote The Canon of Medicine?','Ibn Sina','Al-Biruni','Ulugh Beg'],['Whose name gave us the word “algorithm”?','Al-Khwarizmi','Newton','Galileo'],['Who won Nobel Prizes in both physics and chemistry?','Marie Curie','Einstein','Hawking'],['Where did Ulugh Beg build his observatory?','Samarkand','Bukhara','Khiva'],['Which book did Darwin publish in 1859?','On the Origin of Species','Principia','Opticks'],['Einstein’s Nobel Prize cited which work?','Photoelectric effect','General relativity','E = mc²'],['Who invented the phonograph?','Edison','Tesla','Galileo'],['Which moons did Galileo discover?','Jupiter’s','Saturn’s','Mars’s']];
+let qi=0,score=0,order;
+function quiz(){if(qi===Q.length){app.innerHTML=`<h2>Your score: ${score} of ${Q.length}</h2><button class="pri" data-restart>Play again</button>`;return}
+const[q,...o]=Q[qi];order=o.map(x=>[x,Math.random()]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+app.innerHTML=`<h2>Quiz</h2><div class="card"><p>Question ${qi+1} of ${Q.length}</p><h3>${q}</h3><div class="row">${order.map((x,i)=>`<button data-ans="${i}">${x}</button>`).join('')}</div><p id="fb" aria-live="polite"></p></div>`}
+function render(){const p=location.hash.slice(1)||'home';
+if(p.startsWith('s-')){const s=S.find(x=>'s-'+x.id===p);if(s){const rel=S.filter(x=>x!==s&&x.fields.some(f=>s.fields.includes(f))).slice(0,4);
+app.innerHTML=`<button data-back>← Back</button><div class="detail" style="margin-top:16px"><div class="card">${star(s)}${pic(s)}</div><div><h1>${s.name}</h1><p>${s.dates}<br>${s.country} · ${s.fields.join(', ')}</p><h2>Biography</h2><p>${s.bio}</p><h2>Discoveries, inventions and achievements</h2>${list(s.finds)}<div class="en"><h2>Interesting facts</h2>${list(s.facts)}<h2>Famous quote</h2>${s.quote?`<blockquote>${s.quote}</blockquote>`:'<p>No securely sourced quotation is included.</p>'}<h2>Life timeline</h2><div class="line">${s.events.map(([y,t])=>`<p><b>${y}</b>${t}</p>`).join('')}</div></div></div></div><h2>Related scientists</h2>${grid(rel)}`;scrollTo(0,0);return}}
+if(p==='explore'){app.innerHTML=`<h2>Explore scientists</h2><div class="row"><input id="q" data-k="q" placeholder="Search by name" aria-label="Search by name"><select data-k="field" aria-label="Field">${opts(F,st.field,'All fields')}</select><select data-k="country" aria-label="Country">${opts([...new Set(S.map(s=>s.country))].sort(),st.country,'All countries')}</select><select data-k="period" aria-label="Period">${opts(['Medieval','Early modern','Modern'],st.period,'All periods')}</select><select data-k="sort" aria-label="Sort">${[['name','Name A–Z'],['old','Oldest first'],['new','Newest first']].map(([v,t])=>`<option value="${v}"${st.sort===v?' selected':''}>${t}</option>`).join('')}</select><button data-reset>Clear filters</button></div><div id="res"></div>`;$('#q').value=st.q;results()}
+else if(p==='favorites')app.innerHTML='<h2>Your favorites</h2>'+grid(S.filter(s=>favs.includes(s.id)));
+else if(p==='timeline')app.innerHTML=`<h2>Historical timeline</h2><p>By birth year. Select a name to open the profile.</p><div class="line">${[...S].sort((a,b)=>a.born-b.born).map(s=>`<p><b>${s.born}</b><a href="#s-${s.id}">${s.name}</a>: ${s.finds[0]}</p>`).join('')}</div>`;
+else if(p==='quiz')quiz();
+else if(p==='stats')app.innerHTML=`<h2>Statistics</h2><p>${S.length} scientists, ${F.length} categories, ${favs.length} favorites</p>${F.map(f=>{const n=S.filter(s=>s.fields.includes(f)).length;return`<p>${f}: ${n}</p><div class="bar" style="width:${n/S.length*100}%"></div>`}).join('')}`;
+else{const d=S[Math.floor(Date.now()/864e5)%S.length];
+app.innerHTML=`<section class="hero"><h1>Discover the Greatest Minds in History</h1><p>From Bukhara and Samarkand to Cambridge and Paris, explore the people whose discoveries changed how we understand the world.</p><form id="find"><input aria-label="Search scientists" placeholder="Search for a scientist"><button class="pri">Search</button></form></section><h2>Scientist of the day</h2><div class="card"><h3><a href="#s-${d.id}">${d.name}</a></h3><p>${d.bio}</p></div><h2>Featured scientists</h2>${grid([S[0],S[4],S[8],S[11]])}<h2>Popular categories</h2><div class="row">${F.map(f=>`<button data-cat="${f}">${f} (${S.filter(s=>s.fields.includes(f)).length})</button>`).join('')}</div><h2>Recently added</h2>${grid(S.slice(-4).reverse())}`}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.fav){favs=favs.includes(d.fav)?favs.filter(x=>x!==d.fav):[...favs,d.fav];save('favs',favs);const y=scrollY;render();scrollTo(0,y)}
+else if(d.cat){st={...st,q:'',country:'',period:'',field:d.cat};location.hash='explore'}
+else if('reset'in d){st={q:'',field:'',country:'',period:'',sort:'name'};render()}
+else if('back'in d){history.length>1?history.back():location.hash='home'}
+else if('restart'in d){qi=score=0;quiz()}
+else if(d.ans){const right=Q[qi][1],ok=order[d.ans]===right;if(ok)score++;app.querySelectorAll('[data-ans]').forEach(x=>x.disabled=true);$('#fb').innerHTML=`${ok?'Correct.':'Not quite. The answer is '+right+'.'} <button class="pri" data-next>Continue</button>`}
+else if('next'in d){qi++;quiz()}
+else if(b.id==='random')location.hash='s-'+S.filter(s=>'#s-'+s.id!==location.hash)[Math.random()*(S.length-1)|0].id;
+else if(b.id==='theme')setTheme(document.documentElement.dataset.theme==='light'?'dark':'light')});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){st[k]=e.target.value;results()}});
+document.addEventListener('submit',e=>{e.preventDefault();st={...st,q:e.target.querySelector('input').value.trim(),field:'',country:'',period:''};location.hash='explore'});
+function setTheme(t){document.documentElement.dataset.theme=t;save('theme',t);$('#theme').textContent=t==='light'?'Dark':'Light'}
+// English|O‘zbekcha|Русский
+const U=`Famous Scientists Encyclopedia|Buyuk olimlar ensiklopediyasi|Энциклопедия великих учёных
+Light|Kun rejimi|Светлая тема
+Dark|Tun rejimi|Тёмная тема
+Home|Bosh sahifa|Главная
+Explore|Olimlar|Учёные
+Timeline|Xronologiya|Хронология
+Quiz|Viktorina|Викторина
+Statistics|Statistika|Статистика
+Favorites|Sevimlilar|Избранное
+Random scientist|Tasodifiy olim|Случайный учёный
+Discover the Greatest Minds in History|Tarixning buyuk aql egalarini kashf eting|Откройте величайшие умы истории
+From Bukhara and Samarkand to Cambridge and Paris, explore the people whose discoveries changed how we understand the world.|Buxoro va Samarqanddan Kembrij va Parijgacha: kashfiyotlari dunyoni o‘zgartirgan insonlar bilan tanishing.|От Бухары и Самарканда до Кембриджа и Парижа: люди, чьи открытия изменили наше понимание мира.
+Search for a scientist|Olimni qidiring|Найдите учёного
+Search by name|Ism bo‘yicha qidirish|Поиск по имени
+Search|Qidirish|Найти
+Scientist of the day|Kun olimi|Учёный дня
+Featured scientists|Mashhur olimlar|Избранные учёные
+Popular categories|Ommabop yo‘nalishlar|Популярные категории
+Recently added|Yangi qo‘shilganlar|Недавно добавленные
+Explore scientists|Olimlarni o‘rganing|Каталог учёных
+All fields|Barcha sohalar|Все области
+All countries|Barcha davlatlar|Все страны
+All periods|Barcha davrlar|Все эпохи
+Medieval|O‘rta asrlar|Средневековье
+Early modern|Ilk yangi davr|Раннее Новое время
+Modern|Zamonaviy davr|Новое и новейшее время
+Name A–Z|Ism bo‘yicha|По имени
+Oldest first|Avval qadimgilar|Сначала древние
+Newest first|Avval yangilar|Сначала новые
+Clear filters|Filtrlarni tozalash|Сбросить фильтры
+found|ta topildi|найдено
+No scientists here yet. Try other filters, or save a profile with ☆.|Hozircha olim yo‘q. Boshqa filtr tanlang yoki ☆ bilan saqlang.|Пока никого нет. Измените фильтры или сохраните профиль звёздочкой ☆.
+Your favorites|Sevimli olimlaringiz|Ваше избранное
+Historical timeline|Tarixiy xronologiya|Историческая хронология
+By birth year. Select a name to open the profile.|Tug‘ilgan yili bo‘yicha. Profilni ochish uchun ismni bosing.|По году рождения. Нажмите на имя, чтобы открыть профиль.
+scientists|ta olim|учёных
+categories|ta yo‘nalish|категорий
+favorites|ta sevimli|в избранном
+← Back|← Orqaga|← Назад
+Biography|Tarjimayi holi|Биография
+Discoveries, inventions and achievements|Kashfiyotlar, ixtirolar va yutuqlar|Открытия, изобретения и достижения
+Life timeline|Hayot yo‘li|Хронология жизни
+Related scientists|O‘xshash olimlar|Похожие учёные
+Continue|Davom etish|Дальше
+Play again|Qayta o‘ynash|Играть снова
+Correct.|To‘g‘ri.|Верно.
+Physics|Fizika|Физика
+Mathematics|Matematika|Математика
+Astronomy|Astronomiya|Астрономия
+Chemistry|Kimyo|Химия
+Biology|Biologiya|Биология
+Medicine|Tibbiyot|Медицина
+Computer Science|Informatika|Информатика
+Engineering|Muhandislik|Инженерия
+Germany|Germaniya|Германия
+England|Angliya|Англия
+Serbia / USA|Serbiya / AQSH|Сербия / США
+Italy|Italiya|Италия
+Poland / France|Polsha / Fransiya|Польша / Франция
+USA|AQSH|США
+Uzbekistan (Bukhara region)|O‘zbekiston (Buxoro)|Узбекистан (Бухара)
+Khwarazm (Uzbekistan region)|Xorazm|Хорезм
+Khwarazm (Uzbekistan)|Xorazm (O‘zbekiston)|Хорезм (Узбекистан)
+Uzbekistan (Timurid state)|O‘zbekiston (Temuriylar davlati)|Узбекистан (государство Тимуридов)
+For study use. Check important dates and quotations against a primary or library source.|O‘quv maqsadida. Muhim sana va iqtiboslarni manbadan tekshiring.|Для учёбы. Важные даты и цитаты проверяйте по источникам.
+Who wrote The Canon of Medicine?|«Tib qonunlari»ni kim yozgan?|Кто написал «Канон врачебной науки»?
+Whose name gave us the word “algorithm”?|«Algoritm» so‘zi kimning nomidan kelgan?|От чьего имени произошло слово «алгоритм»?
+Who won Nobel Prizes in both physics and chemistry?|Fizika va kimyodan Nobel mukofotini kim olgan?|Кто получил Нобелевские премии по физике и химии?
+Where did Ulugh Beg build his observatory?|Ulug‘bek rasadxonani qayerda qurgan?|Где Улугбек построил обсерваторию?
+Which book did Darwin publish in 1859?|Darvin 1859-yilda qaysi kitobni nashr etgan?|Какую книгу Дарвин издал в 1859 году?
+Einstein’s Nobel Prize cited which work?|Eynshteyn Nobel mukofotini nima uchun olgan?|За что Эйнштейн получил Нобелевскую премию?
+Who invented the phonograph?|Fonografni kim ixtiro qilgan?|Кто изобрёл фонограф?
+Which moons did Galileo discover?|Galiley qaysi sayyora yo‘ldoshlarini kashf etgan?|Спутники какой планеты открыл Галилей?
+Samarkand|Samarqand|Самарканд
+Bukhara|Buxoro|Бухара
+Khiva|Xiva|Хива
+On the Origin of Species|Turlarning kelib chiqishi|Происхождение видов
+Principia|Matematik asoslar|Начала
+Opticks|Optika|Оптика
+Photoelectric effect|Fotoeffekt|Фотоэффект
+General relativity|Umumiy nisbiylik|Общая теория относительности
+Jupiter’s|Yupiter|Юпитер
+Saturn’s|Saturn|Сатурн
+Mars’s|Mars|Марс
+Newton|Nyuton|Ньютон
+Galileo|Galiley|Галилей
+Einstein|Eynshteyn|Эйнштейн
+Hawking|Hoking|Хокинг
+Edison|Edison|Эдисон
+Tesla|Tesla|Тесла
+Ibn Sina|Ibn Sino|Ибн Сина`;
+// name|bio|discoveries, in the order of S
+const UZ=`Albert Eynshteyn|Fazo, vaqt, yorug‘lik va tortishish haqidagi tasavvurni o‘zgartirgan nemis fizigi.|Maxsus nisbiylik;Umumiy nisbiylik;Fotoeffekt izohi;E = mc²
+Isaak Nyuton|Harakat va butun olam tortishish qonunlarini yaratgan ingliz olimi.|Uch harakat qonuni;Butun olam tortishish qonuni;Differensial va integral hisob;Ko‘zguli teleskop
+Nikola Tesla|O‘zgaruvchan tok tizimlari bilan dunyoni elektrlashtirishga hissa qo‘shgan serb-amerikalik ixtirochi.|Asinxron dvigatel;Ko‘p fazali tizim;Tesla g‘altagi;Radio orqali boshqaruv
+Galileo Galiley|Tajriba va teleskop yordamida Quyosh markazli tizimni quvvatlagan italyan olimi.|Yupiterning to‘rt yo‘ldoshi;Venera fazalari;Jismlarning tushish qonuni;Takomillashtirilgan teleskop
+Mariya Kyuri|Radioaktivlikni o‘rgangan, Nobel mukofotini olgan birinchi ayol.|Poloniy;Radiy;Radioaktivlik nazariyasi;Ko‘chma rentgen qurilmalari
+Charlz Darvin|Turlar tabiiy tanlanish orqali o‘zgarishini tushuntirgan ingliz tabiatshunosi.|Tabiiy tanlanish;Umumiy ajdod dalillari;Marjon riflari nazariyasi
+Stiven Hoking|Qora tuynuklar va koinotni o‘rgangan britaniyalik nazariyotchi fizik.|Hoking nurlanishi;Singulyarlik teoremalari;Chegarasizlik g‘oyasi
+Tomas Edison|G‘oyalarni amaliy mahsulotga aylantirgan amerikalik ixtirochi.|Fonograf;Amaliy cho‘g‘lanma lampa;Kinokamera;Elektr ta’minoti tizimi
+Ibn Sino (Avitsenna)|Buxoro yaqinida tug‘ilgan tabib va faylasuf. «Tib qonunlari» asrlar davomida asosiy darslik bo‘lgan.|Tib qonunlari;Shifo kitobi;Yuqumli kasalliklar tavsifi;Metallarni aylantirish g‘oyasi tanqidi
+Al-Xorazmiy|Bag‘doddagi Bayt ul-hikma olimi, algebra faniga asos solgan.|Algebra fani;Kvadrat tenglamalarni yechish;Astronomik jadvallar;Geografiyani takomillashtirish
+Abu Rayhon Beruniy|Astronomiya, geodeziya, mineralogiya va Hindistonni o‘rgangan qomusiy olim.|Yer radiusini o‘lchash usuli;Solishtirma og‘irliklar;Hindiston tadqiqoti;Dorishunoslik
+Mirzo Ulug‘bek|Samarqandni ilm markaziga aylantirgan va rasadxona qurgan hukmdor olim.|1000 ga yaqin yulduz katalogi;Yil uzunligini aniq hisoblash;Trigonometrik jadvallar;Samarqand rasadxonasi`;
+const RU=`Альберт Эйнштейн|Немецкий физик, изменивший представления о пространстве, времени, свете и гравитации.|Специальная теория относительности;Общая теория относительности;Объяснение фотоэффекта;E = mc²
+Исаак Ньютон|Английский учёный, сформулировавший законы движения и всемирного тяготения.|Три закона движения;Закон всемирного тяготения;Математический анализ;Зеркальный телескоп
+Никола Тесла|Сербско-американский изобретатель, чьи системы переменного тока помогли электрифицировать мир.|Асинхронный двигатель;Многофазная система;Катушка Теслы;Радиоуправление
+Галилео Галилей|Итальянский учёный, опытом и телескопом поддержавший гелиоцентрическую модель.|Четыре спутника Юпитера;Фазы Венеры;Закон падения тел;Улучшенный телескоп
+Мария Кюри|Исследовательница радиоактивности, первая женщина, получившая Нобелевскую премию.|Полоний;Радий;Теория радиоактивности;Передвижные рентгеновские установки
+Чарлз Дарвин|Английский натуралист, объяснивший изменение видов естественным отбором.|Естественный отбор;Доказательства общего происхождения;Теория коралловых рифов
+Стивен Хокинг|Британский физик-теоретик, изучавший чёрные дыры и космологию.|Излучение Хокинга;Теоремы о сингулярности;Гипотеза об отсутствии границ
+Томас Эдисон|Американский изобретатель, превращавший идеи в практичные изделия.|Фонограф;Практичная лампа накаливания;Кинокамера;Система электроснабжения
+Ибн Сина (Авиценна)|Врач и философ из-под Бухары. Его «Канон» веками был главным учебником медицины.|Канон врачебной науки;Книга исцеления;Описание заразных болезней;Критика превращения металлов
+Аль-Хорезми|Учёный багдадского Дома мудрости, основоположник алгебры.|Алгебра как наука;Решение квадратных уравнений;Астрономические таблицы;Уточнение географии
+Абу Райхан Беруни|Энциклопедист: астрономия, геодезия, минералы и изучение Индии.|Способ измерения радиуса Земли;Удельные веса веществ;Труд об Индии;Фармакология
+Мирзо Улугбек|Правитель и астроном, сделавший Самарканд центром науки.|Каталог около 1000 звёзд;Точная длина года;Тригонометрические таблицы;Самаркандская обсерватория`;
+const D={uz:{},ru:{}};
+U.split('\n').forEach(l=>{const[e,u,r]=l.split('|');D.uz[e]=u;D.ru[e]=r});
+[['uz',UZ],['ru',RU]].forEach(([g,x])=>x.split('\n').forEach((l,i)=>{const[n,b,f]=l.split('|'),s=S[i];D[g][s.name]=n;D[g][s.bio]=b;f.split(';').forEach((v,j)=>D[g][s.finds[j]]=v);s.alt=(s.alt||'')+' '+n}));
+let lang=load('lang','uz'),m;
+const P=(a,b,c)=>lang==='uz'?b:c;
+function tr(x){if(lang==='en')return x;if(D[lang][x])return D[lang][x];
+if(x.includes(' · '))return x.split(' · ').map(tr).join(' · ');
+if(m=x.match(/^(.*?)( \(\d+\)|: \d+)$/))return tr(m[1])+m[2];
+if(m=x.match(/^: (.*)/))return': '+tr(m[1]);
+if(m=x.match(/^(\d+) (found|scientists|categories|favorites)$/))return m[1]+' '+tr(m[2]);
+if(m=x.match(/^Question (\d+) of (\d+)$/))return P(0,`Savol ${m[1]} / ${m[2]}`,`Вопрос ${m[1]} из ${m[2]}`);
+if(m=x.match(/^Your score: (\d+) of (\d+)$/))return P(0,`Natijangiz: ${m[1]} / ${m[2]}`,`Ваш результат: ${m[1]} из ${m[2]}`);
+if(m=x.match(/^Not quite. The answer is (.*)\.$/))return P(0,'Noto‘g‘ri. To‘g‘ri javob: ','Неверно. Правильный ответ: ')+tr(m[1]);
+if(/\d{3}/.test(x)&&x.includes('–'))return x.replace(/(\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) /g,(_,d,n)=>d.padStart(2,'0')+'.'+String('JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(n)/3+1).padStart(2,'0')+'.');
+if(x.includes(', '))return x.split(', ').map(tr).join(', ');
+return x}
+function translate(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n=root.nodeType===3?root:w.nextNode();while(n){if(!n.parentElement?.closest('script,#lang')){n._en??=n.nodeValue;const k=n._en.trim();if(k)n.nodeValue=n._en.replace(k,()=>tr(k))}n=w.nextNode()}
+root.querySelectorAll?.('[placeholder]').forEach(e=>{e._ph??=e.placeholder;e.placeholder=tr(e._ph)})}
+new MutationObserver(a=>a.forEach(r=>r.addedNodes.forEach(translate))).observe(document.body,{childList:true,subtree:true});
+function setLang(v){lang=v;save('lang',v);document.documentElement.lang=v;$('#lang').value=v;translate(document.body)}
+$('#lang').onchange=e=>setLang(e.target.value);
+setLang(lang);
+setTheme(load('theme','dark'));addEventListener('hashchange',()=>{render();scrollTo(0,0)});render();
+</script>
+</body>
+</html>
